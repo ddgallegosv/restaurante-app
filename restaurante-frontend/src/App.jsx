@@ -1,13 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
 // Importamos todos los servicios necesarios de platos y categorías
-import {
-  obtenerPlatos,
-  crearPlato,
-  eliminarPlato,
-  modificarPlato,
-  obtenerCategorias,
-  crearCategoria,
-  eliminarCategoria,
+import { 
+  obtenerPlatos, crearPlato, eliminarPlato, modificarPlato,
+  obtenerCategorias, crearCategoria, eliminarCategoria 
 } from "./services/restauranteApi";
 
 // Importamos todos los componentes visuales
@@ -19,7 +14,7 @@ import CategoriaForm from "./components/CategoriaForm";
 function App() {
   // --- ESTADOS DE PLATOS ---
   const [platos, setPlatos] = useState([]);
-
+  
   // --- ESTADOS DE CATEGORÍAS ---
   const [categorias, setCategorias] = useState([]);
 
@@ -40,7 +35,7 @@ function App() {
       setErrorCarga("");
       const [datosPlatos, datosCategorias] = await Promise.all([
         obtenerPlatos(),
-        obtenerCategorias(),
+        obtenerCategorias()
       ]);
       setPlatos(datosPlatos);
       setCategorias(datosCategorias);
@@ -61,25 +56,24 @@ function App() {
   // ==========================================
   // MANEJADORES DE ACCIONES: PLATOS
   // ==========================================
-
+  
   // R13: Crear Plato (POST)
   async function manejarCrearPlato(datos) {
     try {
       const nuevoPlato = await crearPlato(datos);
       setPlatos((actuales) => [...actuales, nuevoPlato]);
       mostrarAviso("ok", `Plato "${datos.nombre}" añadido correctamente`);
-      return true;
+      return true; 
     } catch (err) {
       mostrarAviso("error", err.message);
-      return false;
+      return false; 
     }
   }
 
-  //EliminarPlato
+  // Eliminar Plato
   async function manejarEliminarPlato(id) {
-    if (!window.confirm("¿Seguro que quieres eliminar este plato de la carta?"))
-      return;
-
+    if (!window.confirm("¿Seguro que quieres eliminar este plato de la carta?")) return;
+    
     try {
       await eliminarPlato(id);
       setPlatos((actuales) => actuales.filter((p) => p.id !== id));
@@ -89,17 +83,16 @@ function App() {
     }
   }
 
-  //Editamos Plato (PATCH)
+  // Editamos Plato (PATCH)
   async function manejarCambiarDisponibilidad(plato) {
     const cambios = { disponible: !plato.disponible };
-
+    
     try {
       const actualizado = await modificarPlato(plato.id, cambios);
-
       setPlatos((actuales) =>
         actuales.map((p) =>
-          p.id === plato.id ? { ...p, ...cambios, ...actualizado } : p,
-        ),
+          p.id === plato.id ? { ...p, ...cambios, ...actualizado } : p
+        )
       );
       mostrarAviso("ok", `Disponibilidad de "${plato.nombre}" actualizada`);
     } catch (err) {
@@ -110,29 +103,24 @@ function App() {
   // ==========================================
   // MANEJADORES DE ACCIONES: CATEGORÍAS
   // ==========================================
-
+  
   // Crear Categoría (POST)
   async function manejarCrearCategoria(datos) {
     try {
       const nuevaCategoria = await crearCategoria(datos);
       setCategorias((actuales) => [...actuales, nuevaCategoria]);
       mostrarAviso("ok", `Categoría "${datos.nombre}" creada correctamente`);
-      return true;
+      return true; 
     } catch (err) {
       mostrarAviso("error", err.message);
-      return false;
+      return false; 
     }
   }
 
   // Eliminar categorías con confirmación de usuario
   async function manejarEliminarCategoria(id) {
-    if (
-      !window.confirm(
-        "¿Seguro que quieres eliminar esta categoría? Esto podría afectar a los platos asociados.",
-      )
-    )
-      return;
-
+    if (!window.confirm("¿Seguro que quieres eliminar esta categoría? Esto podría afectar a los platos asociados.")) return;
+    
     try {
       await eliminarCategoria(id);
       setCategorias((actuales) => actuales.filter((c) => c.id !== id));
@@ -142,9 +130,9 @@ function App() {
     }
   }
 
-  // Estado con inicializador perezoso para la API Key
+  // Estado con inicializador perezoso para la API Key 
   const [apiKey, setApiKey] = useState(
-    () => sessionStorage.getItem("apiKey") ?? "",
+    () => sessionStorage.getItem("apiKey") ?? ""
   );
 
   function guardarApiKey() {
@@ -155,7 +143,7 @@ function App() {
   return (
     <main>
       <h1>Gestión del Restaurante</h1>
-
+      
       {/* Zona única de Avisos para Acciones */}
       {aviso && (
         <p className={`aviso aviso-${aviso.tipo}`} role="status">
@@ -163,11 +151,11 @@ function App() {
         </p>
       )}
 
-      {/* R9: Renderizado Condicional de los estados de carga global */}
-      {cargando && <p>Cargando información del restaurante...</p>}
-
+      {/* Renderizado Condicional de los estados de carga global */}
+      {cargando && <p className="estado-mensaje">Cargando información del restaurante...</p>}
+      
       {!cargando && errorCarga && (
-        <div role="alert">
+        <div role="alert" className="error-box">
           <p>{errorCarga}</p>
           <button onClick={reintentar}>Reintentar carga</button>
         </div>
@@ -176,41 +164,32 @@ function App() {
       {/* Interfaz principal dividida en dos columnas */}
       {!cargando && !errorCarga && (
         <div>
-          <section
-            style={{
-              border: "1px solid #ddd",
-              padding: "15px",
-              marginBottom: "20px",
-              borderRadius: "6px",
-              background: "#f5f5f5",
-            }}
-          >
+          <section className="seccion-auth">
             <h2>Acceso a operaciones protegidas (Seguridad de la Carta)</h2>
-            <div style={{ display: "flex", gap: "10px" }}>
+            <div className="auth-inputs">
               <input
                 type="password"
                 value={apiKey}
                 onChange={(e) => setApiKey(e.target.value)}
-                placeholder="Introduce la API key (ej: clase-frameworks-2026)"
-                style={{ padding: "5px", flex: 1 }}
+                placeholder="Introduce la API key"
               />
               <button onClick={guardarApiKey}>Guardar durante la sesión</button>
             </div>
           </section>
 
-          {/* AQUÍ: añadimos className="admin-grid" */}
           <div className="admin-grid">
             {/* COLUMNA IZQUIERDA: GESTIÓN DE PLATOS */}
             <div>
               <PlatoForm onCrear={manejarCrearPlato} categorias={categorias} />
+
               <h2>Carta del Menú</h2>
-              {platos.length === 0 && (
-                <p>No hay platos en la carta actualmente.</p>
-              )}
+              {platos.length === 0 && <p className="vacio-mensaje">No hay platos en la carta actualmente.</p>}
+              
               {platos.map((plato) => (
                 <PlatoItem
                   key={plato.id}
                   plato={plato}
+                  categorias={categorias}
                   onEditar={manejarCambiarDisponibilidad}
                   onEliminar={manejarEliminarPlato}
                 />
@@ -220,8 +199,10 @@ function App() {
             {/* COLUMNA DERECHA: GESTIÓN DE CATEGORÍAS */}
             <div>
               <CategoriaForm onCrear={manejarCrearCategoria} />
+              
               <h3>Categorías existentes</h3>
-              {categorias.length === 0 && <p>No hay categorías registradas.</p>}
+              {categorias.length === 0 && <p className="vacio-mensaje">No hay categorías registradas.</p>}
+              
               {categorias.map((categoria) => (
                 <CategoriaItem
                   key={categoria.id}

@@ -1,7 +1,6 @@
 const API_BASE = import.meta.env.VITE_API_URL ?? "http://localhost:3000";
 const BASE_URL = `${API_BASE}/api`; 
 
-const API_KEY = "clase-frameworks-2026"; 
 
 function obtenerApiKey() {
   return sessionStorage.getItem("apiKey") ?? "";

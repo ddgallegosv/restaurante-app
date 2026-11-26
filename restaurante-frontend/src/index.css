@@ -6,7 +6,7 @@
   --text-main: #292524;
   --text-muted: #78716c;
   --border: #e7e5e4;
-  --radius: 10px;
+  --radius: 12px;
   --shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
 }
 
@@ -44,14 +44,30 @@ h2, h3 {
 }
 
 /* Panel de seguridad / API Key */
-section {
-  background: var(--card-bg) !important;
-  border: 1px solid var(--border) !important;
-  border-radius: var(--radius) !important;
+.seccion-auth {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  margin-bottom: 2rem;
   box-shadow: var(--shadow);
 }
 
-/* Cuadrícula a 2 columnas para Platos y Categorías */
+.seccion-auth h2 {
+  margin-top: 0;
+  font-size: 1.15rem;
+}
+
+.auth-inputs {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.auth-inputs input {
+  flex: 1;
+}
+
+/* Layout a 2 columnas */
 .admin-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -61,18 +77,18 @@ section {
 
 @media (min-width: 768px) {
   .admin-grid {
-    grid-template-columns: 1.4fr 1fr; /* Platos más anchos que Categorías */
+    grid-template-columns: 1.4fr 1fr;
     align-items: start;
   }
 }
 
-/* Tarjetas (PlatoItem, CategoriaItem) */
+/* Tarjetas comunes (Platos y Categorías) */
 article {
   background: var(--card-bg);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 1.25rem;
-  margin-bottom: 0.85rem;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1rem;
   box-shadow: var(--shadow);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
@@ -102,7 +118,7 @@ label {
   color: #44403c;
 }
 
-/* Inputs, Selects y Textareas */
+/* Inputs, Textareas, Selects */
 button, input, textarea, select {
   font: inherit;
 }
@@ -120,10 +136,10 @@ input, textarea, select {
 input:focus, textarea:focus, select:focus {
   border-color: var(--primary);
   background-color: #fff;
-  box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.15);
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
 }
 
-/* Botones */
+/* Botones principales */
 button {
   cursor: pointer;
   background: var(--primary);
@@ -140,16 +156,94 @@ button:hover {
   background: var(--primary-hover);
 }
 
-/* Botones de acción secundaria (eliminar / cambiar estado) */
-article button {
-  color: #ffffff;
-  padding: 0.45rem 0.8rem;
-  font-size: 0.85rem;
-  margin-right: 0.5rem;
-  margin-top: 0.5rem;
+/* Estilos de PlatoItem */
+.plato-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
 }
 
-/* Notificaciones y Avisos */
+.plato-nombre {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #1c1917;
+}
+
+.plato-precio {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+.plato-desc {
+  margin: 0.4rem 0 0.8rem 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.plato-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #f5f5f4;
+}
+
+.plato-acciones {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Badges de disponibilidad */
+.badge-estado {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+}
+
+.badge-disponible {
+  background-color: #ecfdf5;
+  color: #065f46;
+}
+
+.badge-agotado {
+  background-color: #fef2f2;
+  color: #991b1b;
+}
+
+/* Botones específicos de acciones */
+.btn-toggle {
+  background-color: #f1f5f9;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  padding: 0.4rem 0.85rem;
+}
+
+.btn-toggle:hover {
+  background-color: #e2e8f0;
+}
+
+.btn-eliminar {
+  background-color: #fee2e2;
+  color: #b91c1c !important;
+  border: 1px solid #fca5a5;
+  padding: 0.4rem 0.85rem;
+}
+
+.btn-eliminar:hover {
+  background-color: #dc2626;
+  color: #ffffff !important;
+  border-color: #dc2626;
+}
+
+/* Avisos y notificaciones */
 .aviso {
   padding: 0.85rem 1.25rem;
   border-radius: 8px;
@@ -170,4 +264,16 @@ article button {
   border: 1px solid #fecaca;
 }
 
+.error-box {
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  color: #991b1b;
+  margin-bottom: 1.5rem;
+}
 
+.estado-mensaje, .vacio-mensaje {
+  color: var(--text-muted);
+  font-style: italic;
+}
