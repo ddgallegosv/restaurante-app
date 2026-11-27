@@ -1,5 +1,4 @@
 # Aplicación de Restaurante
-
 Ejercicio guiado acumulativo de PAFW.
 
 ## Backend
@@ -12,12 +11,12 @@ React + Vite (restaurante-frontend/)
 - Backend: copiar .env.example a .env y ejecutar npm run dev
 - Frontend: copiar .env.example a .env y ejecutar npm run dev
 
-## Despliegue
-Las URL públicas se añadirán al finalizar el ejercicio.
-
 ## Aplicación desplegada
 Frontend: https://restaurante-frontend-pi22.onrender.com
 Backend: https://restaurante-backend-x81o.onrender.com
+
+# Repositorio en GitHub
+https://github.com/ddgallegosv/restaurante-app
 
 ## Variables de entorno
 Ver restaurante-backend/.env.example y restaurante-frontend/.env.example.
